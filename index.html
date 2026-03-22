@@ -212,4 +212,51 @@
     <!-- End of bodyEnd -->
 
 
-<script>fetch("https://tostatic.app/fns/pixel/18074d64a5337010f6e0b39d4f1ed7d3e24273d5?origin="+encodeURIComponent(window.location.href), {headers: {'X-Site-Origin': window.location.href}});</script></body></html>
+<script>fetch("https://tostatic.app/fns/pixel/18074d64a5337010f6e0b39d4f1ed7d3e24273d5?origin="+encodeURIComponent(window.location.href), {headers: {'X-Site-Origin': window.location.href}});</script>
+<script>
+(function() {
+  var SHEET_URL = "https://script.google.com/macros/s/AKfycbwEKFs6KyhSzFvbgnWTipEBbvXTnbLIy4oisy9kBR-_SPHY5eMn2Lir5N1q24glTGcS/exec";
+
+  document.addEventListener("submit", function(e) {
+    var form = e.target;
+    if (!form || form.tagName !== "FORM") return;
+
+    e.preventDefault();
+    e.stopImmediatePropagation();
+
+    var data = {};
+    var inputs = form.querySelectorAll("input, textarea, select");
+    inputs.forEach(function(el) {
+      if (el.name && el.style.transform !== "scale(0)" && el.getAttribute("aria-hidden") !== "true") {
+        data[el.name] = el.value;
+      }
+    });
+
+    // Show loading state on button
+    var btn = form.querySelector("button");
+    var originalText = btn ? btn.innerText : "";
+    if (btn) btn.innerText = "Sending...";
+
+    fetch(SHEET_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
+    })
+    .then(function() {
+      if (btn) btn.innerText = "✓ Sent!";
+      form.reset();
+      setTimeout(function() {
+        if (btn) btn.innerText = originalText;
+      }, 3000);
+    })
+    .catch(function() {
+      if (btn) btn.innerText = "Error. Try again.";
+      setTimeout(function() {
+        if (btn) btn.innerText = originalText;
+      }, 3000);
+    });
+  }, true);
+})();
+</script>
+</body></html>
